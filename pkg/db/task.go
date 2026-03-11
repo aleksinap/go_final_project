@@ -23,6 +23,15 @@ func GetTask(id string) (*Task, error) {
 	return t, nil
 }
 
+func AddTask(task *Task) (int64, error) {
+	query := `INSERT INTO scheduler(date, title, comment, repeat) VALUES(?,?,?,?)`
+	res, err := DB.Exec(query, task.Date, task.Title, task.Comment, task.Repeat)
+	if err != nil {
+		return 0, err
+	}
+	return res.LastInsertId()
+}
+
 func UpdateTask(task *Task) error {
 	res, err := DB.Exec(`
 		UPDATE scheduler

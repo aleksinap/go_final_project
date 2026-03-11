@@ -12,6 +12,7 @@ func main() {
 	if err := db.Init("scheduler.db"); err != nil {
 		log.Fatal(err)
 	}
+	defer db.DB.Close()
 
 	api.Init()
 
